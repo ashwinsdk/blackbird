@@ -1,0 +1,55 @@
+<section class="grid max-w-full gap-6">
+  <article class="neo-card min-w-0 p-5">
+    <h2 class="text-xl font-black">Scrape Progress</h2>
+    <p class="mt-1 text-sm text-zinc-300">Job {{ jobId }}</p>
+
+    <div class="mt-6 h-6 border-2 border-white">
+      <div class="h-full bg-accent transition-all" [style.width.%]="crawlRatio"></div>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="kpi p-4">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">Status</p>
+        <p class="mt-2 text-xl font-black">{{ progress.status }}</p>
+      </article>
+      <article class="kpi p-4">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">Pages Crawled</p>
+        <p class="mt-2 text-xl font-black">{{ progress.pages_crawled }}</p>
+      </article>
+      <article class="kpi p-4">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">Queue Size</p>
+        <p class="mt-2 text-xl font-black">{{ progress.queue_size }}</p>
+      </article>
+      <article class="kpi p-4">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">Memory Usage</p>
+        <p class="mt-2 text-xl font-black">{{ progress.memory_used_gb }} GB</p>
+      </article>
+    </div>
+
+    @if (progress.error) {
+    <p class="mt-5 border-2 border-danger p-3 text-sm text-danger">{{ progress.error }}</p>
+    }
+  </article>
+
+  <div class="neo-card min-w-0 p-5">
+    <h3 class="text-lg font-black">Depth Map Snapshot</h3>
+    <p class="mt-2 text-sm text-zinc-300">
+      Visited pages: {{ progress.visited }}. Queue and crawl counters update live while the worker runs.
+    </p>
+    <div class="mt-4 grid grid-cols-5 gap-2">
+      @for (level of [1, 2, 3, 4, 5]; track level) {
+      <div class="border-2 border-white p-3 text-center text-xs">
+        <p class="font-black">D{{ level }}</p>
+        <p class="mt-2 text-zinc-300">{{ level <= 2 ? progress.pages_crawled : progress.queue_size }}</p>
+      </div>
+      }
+    </div>
+
+    <div class="mt-5">
+      <a routerLink="/history"
+        class="border-2 border-white px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-black">
+        View History
+      </a>
+    </div>
+  </div>
+</section>

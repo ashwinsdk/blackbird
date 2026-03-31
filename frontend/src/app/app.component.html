@@ -1,0 +1,28 @@
+<div class="min-h-screen overflow-x-clip text-white">
+  <header class="mx-auto max-w-7xl px-4 pb-5 pt-6 sm:px-8">
+    <div class="neo-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div class="flex items-center gap-3">
+        <img src="/assets/favicon_io/android-chrome-192x192.png" alt="BlackBird logo" class="brand-mark" />
+        <div>
+          <h1 class="text-2xl font-black tracking-tight sm:text-4xl">BlackBird</h1>
+          <p class="mt-1 text-sm text-zinc-300">
+            Local scraper control plane. Personal, educational, and legitimate research use only.
+          </p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-2">
+        @for (item of nav; track item.href) {
+        <a [routerLink]="item.href" routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: item.href === '/' }"
+          class="border-2 border-white px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-black">
+          {{ item.label }}
+        </a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl min-w-0 overflow-x-clip px-4 pb-10 sm:px-8">
+    <router-outlet></router-outlet>
+  </main>
+</div>

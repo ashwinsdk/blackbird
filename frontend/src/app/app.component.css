@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.active-link {
+  background: #fff;
+  color: #000;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

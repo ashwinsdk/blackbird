@@ -1,0 +1,65 @@
+<section class="grid max-w-full gap-6">
+  <article class="neo-card min-w-0 p-5">
+    <h2 class="text-xl font-black">History</h2>
+    <p class="mt-1 text-sm text-zinc-300">Search and filter all persisted scrape jobs.</p>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr),180px,auto,auto]">
+      <input [(ngModel)]="query" placeholder="Search by URL or job ID"
+        class="border-2 border-white bg-black px-3 py-2 text-sm outline-none focus:border-accent" />
+
+      <select [(ngModel)]="statusFilter" (change)="applyFilters()"
+        class="border-2 border-white bg-black px-3 py-2 text-sm outline-none focus:border-accent">
+        <option value="all">All status</option>
+        <option value="queued">Queued</option>
+        <option value="running">Running</option>
+        <option value="completed">Completed</option>
+        <option value="failed">Failed</option>
+      </select>
+
+      <button class="border-2 border-white px-4 py-2 text-sm font-semibold hover:bg-white hover:text-black"
+        (click)="runSearch()">
+        Search
+      </button>
+      <button class="border-2 border-white px-4 py-2 text-sm font-semibold hover:bg-white hover:text-black"
+        (click)="reload()">
+        Refresh
+      </button>
+    </div>
+  </article>
+
+  <article class="neo-card min-w-0 p-5">
+    @if (loading) {
+    <div class="h-16 animate-pulse border-2 border-white/20 bg-white/10"></div>
+    }
+
+    @if (!loading) {
+    <div class="overflow-auto border-2 border-white">
+      <table class="min-w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b-2 border-white bg-white text-black">
+            <th class="px-3 py-2">URL</th>
+            <th class="px-3 py-2">Status</th>
+            <th class="px-3 py-2">Created</th>
+            <th class="px-3 py-2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (job of filtered; track job.id) {
+          <tr class="border-b border-white/20">
+            <td class="max-w-[420px] break-all px-3 py-2">{{ job.input_url }}</td>
+            <td class="px-3 py-2 uppercase">{{ job.status }}</td>
+            <td class="px-3 py-2">{{ job.created_at | date: 'short' }}</td>
+            <td class="px-3 py-2">
+              <a [routerLink]="'/results/' + job.id"
+                class="border-2 border-white px-3 py-1 text-xs font-semibold hover:bg-white hover:text-black">
+                Open
+              </a>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+  </article>
+</section>

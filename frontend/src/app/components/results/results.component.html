@@ -1,0 +1,109 @@
+<section class="grid gap-6">
+  @if (loading) {
+  <div class="neo-card p-6">
+    <div class="h-8 w-1/2 animate-pulse bg-white/15"></div>
+    <div class="mt-3 h-24 animate-pulse bg-white/10"></div>
+  </div>
+  }
+
+  @if (!loading && error) {
+  <p class="border-2 border-danger p-4 text-sm text-danger">{{ error }}</p>
+  }
+
+  @if (!loading && !error && job?.payload) {
+  <article class="neo-card min-w-0 p-5">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-xl font-black">Results</h2>
+        <p class="break-all text-sm text-zinc-300">{{ job?.input_url }}</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a [href]="exportUrl('json')" target="_blank"
+          class="border-2 border-white px-3 py-2 text-xs font-semibold hover:bg-white hover:text-black">Export JSON</a>
+        <a [href]="exportUrl('csv')" target="_blank"
+          class="border-2 border-white px-3 py-2 text-xs font-semibold hover:bg-white hover:text-black">Export CSV</a>
+        <a [href]="exportUrl('md')" target="_blank"
+          class="border-2 border-white px-3 py-2 text-xs font-semibold hover:bg-white hover:text-black">Export
+          Markdown</a>
+      </div>
+    </div>
+
+    <div class="mt-5 grid gap-3 sm:grid-cols-3">
+      <article class="kpi p-3">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">Pages</p>
+        <p class="mt-2 text-2xl font-black">{{ visiblePages.length }}</p>
+        @if (!showSystemPages && hiddenSystemPageCount > 0) {
+        <p class="mt-1 text-xs text-zinc-400">+ {{ hiddenSystemPageCount }} system pages hidden</p>
+        }
+      </article>
+      <article class="kpi p-3">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">Peak Memory</p>
+        <p class="mt-2 text-2xl font-black">{{ job?.payload?.summary?.memory_peak_gb ?? 0 }} GB</p>
+      </article>
+      <article class="kpi p-3">
+        <p class="text-xs uppercase tracking-widest text-zinc-400">LLM Output</p>
+        <p class="mt-2 text-2xl font-black">{{ job?.payload?.llm_output ? 'Enabled' : 'Disabled' }}</p>
+      </article>
+    </div>
+  </article>
+
+  <div class="grid gap-6 lg:grid-cols-[1.3fr,1fr]">
+    <article class="neo-card min-w-0 self-start p-5">
+      <h3 class="text-lg font-black">Data Table</h3>
+      <label class="mt-3 inline-flex items-center gap-2 text-xs text-zinc-300">
+        <input type="checkbox" [checked]="showSystemPages"
+          (change)="showSystemPages = !showSystemPages; onSystemPagesToggle()"
+          class="h-4 w-4 border-2 border-white bg-black accent-white" />
+        Show system/error pages
+      </label>
+      <div class="mt-4 overflow-auto border-2 border-white">
+        <table class="min-w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b-2 border-white bg-white text-black">
+              <th class="px-3 py-2">Title</th>
+              <th class="px-3 py-2">Depth</th>
+              <th class="px-3 py-2">Images</th>
+              <th class="px-3 py-2">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (page of visiblePages; track page.url) {
+            <tr class="border-b border-white/30 cursor-pointer" [class.bg-white]="activePage?.url === page.url"
+              [class.text-black]="activePage?.url === page.url" (click)="selectPage(page)">
+              <td class="break-words px-3 py-2">{{ page.title || page.url }}</td>
+              <td class="px-3 py-2">{{ page.crawl_depth }}</td>
+              <td class="px-3 py-2">{{ page.images.length }}</td>
+              <td class="px-3 py-2">{{ page.related_links.length }}</td>
+            </tr>
+            }
+            @if (visiblePages.length === 0) {
+            <tr>
+              <td colspan="4" class="px-3 py-4 text-sm text-zinc-400">No content pages available for this job.</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="neo-card min-w-0 self-start p-5">
+      <h3 class="text-lg font-black">Markdown Preview</h3>
+      @if (activePage) {
+      <pre
+        class="mt-4 max-h-[480px] overflow-auto whitespace-pre-wrap border-2 border-white p-3 text-xs">{{ activePage.markdown }}</pre>
+      } @else {
+      <p class="mt-4 border-2 border-white p-3 text-sm text-zinc-400">Select a page to preview markdown.</p>
+      }
+    </article>
+  </div>
+
+  <article class="neo-card min-w-0 p-5">
+    <h3 class="text-lg font-black">Interactive JSON Tree</h3>
+    <details class="mt-4 border-2 border-white p-3" open>
+      <summary class="cursor-pointer font-semibold">Expand result payload</summary>
+      <pre
+        class="mt-4 max-h-[500px] overflow-auto whitespace-pre-wrap break-words text-xs">{{ job?.payload | json }}</pre>
+    </details>
+  </article>
+  }
+</section>

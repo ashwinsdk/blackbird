@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #000000;
+  --panel: #111111;
+  --line: #ffffff;
+  --muted: #b9b9b9;
+  --accent: #00e6a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 10%, #151515 0%, #000 42%),
+    linear-gradient(145deg, #000 0%, #090909 55%, #000 100%);
+  color: var(--line);
+  font-family: Inter, 'SF Pro Display', system-ui, sans-serif;
+  min-height: 100%;
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.neo-card {
+  border: 2px solid var(--line);
+  background: var(--panel);
+  box-shadow: 8px 8px 0 var(--line);
+  min-width: 0;
+}
+
+.kpi {
+  border: 2px solid var(--line);
+  background: #050505;
+}

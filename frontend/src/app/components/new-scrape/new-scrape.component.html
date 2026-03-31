@@ -1,0 +1,73 @@
+<section class="grid max-w-full gap-6 lg:grid-cols-[1.3fr,1fr]">
+  <form class="neo-card min-w-0 p-5" (ngSubmit)="submit()">
+    <h2 class="text-xl font-black">New Scrape</h2>
+    <p class="mt-1 text-sm text-zinc-300">Configure a compliant local crawl job.</p>
+
+    <div class="mt-4 grid gap-4">
+      <label class="grid gap-2 text-sm">
+        Target URL
+        <input name="url" type="url" [(ngModel)]="url" required
+          class="border-2 border-white bg-black px-3 py-2 text-sm outline-none focus:border-accent" />
+      </label>
+
+      <label class="grid gap-2 text-sm">
+        Depth (1-5)
+        <input name="depth" type="number" min="1" max="5" [(ngModel)]="depth"
+          class="border-2 border-white bg-black px-3 py-2 text-sm outline-none focus:border-accent" />
+      </label>
+
+      <label class="grid gap-2 text-sm">
+        Natural-language or JSON schema prompt
+        <textarea name="schema" rows="6" [(ngModel)]="schemaPrompt"
+          class="border-2 border-white bg-black px-3 py-2 text-sm outline-none focus:border-accent"
+          placeholder="Extract all products, prices, reviews, specs, and related links as JSON"></textarea>
+      </label>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="flex items-center gap-2 border-2 border-white p-2 text-xs uppercase tracking-wide">
+          <input name="strict" type="checkbox" [(ngModel)]="strictRobots" />
+          Strict robots
+        </label>
+        <label class="flex items-center gap-2 border-2 border-white p-2 text-xs uppercase tracking-wide">
+          <input name="external" type="checkbox" [(ngModel)]="allowExternal" />
+          Allow external links
+        </label>
+        <label class="flex items-center gap-2 border-2 border-white p-2 text-xs uppercase tracking-wide">
+          <input name="browser" type="checkbox" [(ngModel)]="useBrowser" />
+          Browser mode
+        </label>
+        <label class="flex items-center gap-2 border-2 border-white p-2 text-xs uppercase tracking-wide">
+          <input name="llm" type="checkbox" [(ngModel)]="useLlm" />
+          Ollama extraction
+        </label>
+      </div>
+
+      <label class="grid gap-2 text-sm">
+        Output format
+        <select name="format" [(ngModel)]="outputFormat"
+          class="border-2 border-white bg-black px-3 py-2 text-sm outline-none focus:border-accent">
+          <option value="json">JSON</option>
+          <option value="markdown">Markdown</option>
+        </select>
+      </label>
+
+      <button type="submit" [disabled]="isSubmitting"
+        class="border-2 border-accent bg-accent px-4 py-3 text-sm font-black uppercase text-black transition disabled:opacity-50">
+        {{ isSubmitting ? 'Starting...' : 'Start Scrape' }}
+      </button>
+
+      @if (error) {
+      <p class="border-2 border-danger p-3 text-sm text-danger">{{ error }}</p>
+      }
+    </div>
+  </form>
+
+  <aside class="neo-card min-w-0 p-5">
+    <h3 class="text-lg font-black">Live Prompt Preview</h3>
+    <pre class="mt-4 whitespace-pre-wrap border-2 border-white p-4 text-xs text-zinc-200">{{ previewPrompt }}</pre>
+    <p class="mt-4 text-xs text-zinc-400">
+      This tool is intended for personal, educational, and legitimate research use only. Respect robots.txt and site
+      terms.
+    </p>
+  </aside>
+</section>

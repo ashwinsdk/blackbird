@@ -1,0 +1,67 @@
+<section class="grid max-w-full gap-6">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <article class="kpi p-4">
+      <p class="text-xs uppercase tracking-widest text-zinc-400">Recent Jobs</p>
+      <p class="mt-2 text-3xl font-black">{{ recent.length }}</p>
+    </article>
+    <article class="kpi p-4">
+      <p class="text-xs uppercase tracking-widest text-zinc-400">Completed</p>
+      <p class="mt-2 text-3xl font-black text-accent">{{ countByStatus('completed') }}</p>
+    </article>
+    <article class="kpi p-4">
+      <p class="text-xs uppercase tracking-widest text-zinc-400">Running</p>
+      <p class="mt-2 text-3xl font-black text-warning">{{ countByStatus('running') }}</p>
+    </article>
+    <article class="kpi p-4">
+      <p class="text-xs uppercase tracking-widest text-zinc-400">Failed</p>
+      <p class="mt-2 text-3xl font-black text-danger">{{ countByStatus('failed') }}</p>
+    </article>
+  </div>
+
+  <div class="grid gap-5 lg:grid-cols-[2fr,1fr]">
+    <section class="neo-card min-w-0 p-5">
+      <h2 class="text-lg font-black">Recent Scrapes</h2>
+
+      @if (loading) {
+      <div class="mt-4 grid gap-3">
+        @for (i of [1, 2, 3, 4]; track i) {
+        <div class="h-14 animate-pulse border-2 border-white/20 bg-white/10"></div>
+        }
+      </div>
+      }
+
+      @if (!loading && error) {
+      <p class="mt-4 border-2 border-danger p-3 text-sm text-danger">{{ error }}</p>
+      }
+
+      @if (!loading && !error) {
+      <div class="mt-4 grid gap-3">
+        @for (job of recent; track job.id) {
+        <a [routerLink]="'/results/' + job.id"
+          class="block border-2 border-white p-3 transition hover:bg-white hover:text-black">
+          <p class="truncate text-sm font-semibold">{{ job.input_url }}</p>
+          <div class="mt-2 flex items-center justify-between text-xs uppercase tracking-wide">
+            <span>{{ job.status }}</span>
+            <span>{{ job.created_at | date: 'short' }}</span>
+          </div>
+        </a>
+        }
+      </div>
+      }
+    </section>
+
+    <aside class="neo-card min-w-0 p-5">
+      <h3 class="text-lg font-black">Quick Start</h3>
+      <ul class="mt-4 grid gap-3 text-sm text-zinc-300">
+        <li>1. Open New Scrape and enter a target URL.</li>
+        <li>2. Set recursive depth between 1 and 5.</li>
+        <li>3. Add optional extraction schema prompt.</li>
+        <li>4. Start and watch live progress metrics.</li>
+      </ul>
+      <a routerLink="/new-scrape"
+        class="mt-6 inline-flex border-2 border-white px-5 py-2 text-sm font-semibold transition hover:bg-white hover:text-black">
+        Open New Scrape
+      </a>
+    </aside>
+  </div>
+</section>
